@@ -66,7 +66,7 @@ def extract_object_from_image(image_url: str,
 
     detect_dict[obj]["cropped_img"] = crop_img
     
-
+  print(detect_dict)
   print(f"Supervision coordinates for {object_name} : {detect_dict[object_name]["xyxy_bounding"]}")
   return detect_dict[object_name] if object_name in detect_dict else None
 
