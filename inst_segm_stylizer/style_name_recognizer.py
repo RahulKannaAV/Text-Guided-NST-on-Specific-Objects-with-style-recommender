@@ -5,10 +5,15 @@ from sentence_transformers import SentenceTransformer
 nlp = spacy.load("en_core_web_sm")
 
 def extract_style_details(text):
+  exceptions = ["ajanta", "ellora", "ajanta ellora"]
   doc = nlp(text)
+  print(f"doc: {doc}")
 
   object_list = []
   for d in doc:
+    #print(d.pos_)
+    if(d.text.lower() in exceptions):
+      object_list.append(d.text)
     if(d.pos_ == "NOUN" and d.text.lower() != "style"):
       object_list.append(d.text)
 
